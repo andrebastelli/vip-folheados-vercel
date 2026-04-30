@@ -1,0 +1,156 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================================================
+   Vip Folheados — Design System
+   Brand colors (HSL):
+   #003b45 primary  -> 188 100% 14%
+   #fee2ab secondary -> 39 99% 84%
+   #ffffff background
+   ========================================================= */
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 188 100% 14%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 188 100% 14%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 188 100% 14%;
+
+    --primary: 188 100% 14%;
+    --primary-foreground: 39 99% 84%;
+    --primary-glow: 188 60% 24%;
+
+    --secondary: 39 99% 84%;
+    --secondary-foreground: 188 100% 14%;
+
+    --muted: 39 60% 96%;
+    --muted-foreground: 188 30% 30%;
+
+    --accent: 39 99% 84%;
+    --accent-foreground: 188 100% 14%;
+
+    --destructive: 0 84% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 188 30% 88%;
+    --input: 188 30% 88%;
+    --ring: 188 100% 14%;
+
+    --cta: 39 99% 84%;
+    --cta-foreground: 188 100% 14%;
+    --cta-hover: 39 99% 74%;
+
+    --radius: 0.75rem;
+
+    --gradient-hero: linear-gradient(135deg, hsl(188 100% 14%) 0%, hsl(188 80% 22%) 60%, hsl(39 99% 84%) 100%);
+    --gradient-soft: linear-gradient(180deg, hsl(39 99% 96%) 0%, hsl(0 0% 100%) 100%);
+    --gradient-cta: linear-gradient(135deg, hsl(39 99% 84%) 0%, hsl(39 99% 74%) 100%);
+
+    --shadow-elegant: 0 20px 50px -20px hsl(188 100% 14% / 0.25);
+    --shadow-soft: 0 8px 24px -10px hsl(188 100% 14% / 0.15);
+    --shadow-glow: 0 0 40px hsl(39 99% 84% / 0.45);
+
+    --transition-smooth: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 188 30% 26%;
+    --sidebar-primary: 188 100% 14%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 39 60% 95%;
+    --sidebar-accent-foreground: 188 100% 14%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 188 100% 14%;
+  }
+
+  .dark {
+    --background: 188 100% 8%;
+    --foreground: 39 99% 92%;
+    --card: 188 100% 10%;
+    --card-foreground: 39 99% 92%;
+    --primary: 39 99% 84%;
+    --primary-foreground: 188 100% 14%;
+    --secondary: 188 50% 18%;
+    --secondary-foreground: 39 99% 92%;
+    --muted: 188 50% 14%;
+    --muted-foreground: 39 30% 75%;
+    --accent: 39 99% 84%;
+    --accent-foreground: 188 100% 14%;
+    --border: 188 50% 18%;
+    --input: 188 50% 18%;
+    --ring: 39 99% 84%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+
+  html {
+    scroll-behavior: smooth;
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'><circle cx='10' cy='10' r='4' fill='%23003b45'/><circle cx='10' cy='10' r='8' fill='none' stroke='%23fee2ab' stroke-width='1.5'/></svg>") 10 10, auto;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Roboto', system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Roboto', system-ui, sans-serif;
+    @apply tracking-tight;
+  }
+
+  a, button, [role="button"] {
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><circle cx='12' cy='12' r='10' fill='%23fee2ab' stroke='%23003b45' stroke-width='2'/></svg>") 12 12, pointer;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+}
+
+@layer components {
+  .container-narrow { @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8; }
+
+  .btn-cta {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-semibold;
+    background: var(--gradient-cta);
+    color: hsl(var(--cta-foreground));
+    box-shadow: var(--shadow-soft);
+    transition: var(--transition-smooth);
+  }
+  .btn-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-elegant), var(--shadow-glow);
+    background: hsl(var(--cta-hover));
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-semibold border-2;
+    border-color: hsl(var(--primary));
+    color: hsl(var(--primary));
+    transition: var(--transition-smooth);
+  }
+  .btn-outline:hover {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+
+  .section { @apply py-16 md:py-24; }
+  .eyebrow {
+    @apply inline-block text-xs font-bold uppercase tracking-[0.2em] mb-4;
+    color: hsl(var(--secondary));
+  }
+}
+
+@layer utilities {
+  .bg-gradient-hero { background: var(--gradient-hero); }
+  .bg-gradient-soft { background: var(--gradient-soft); }
+  .shadow-elegant { box-shadow: var(--shadow-elegant); }
+  .shadow-soft { box-shadow: var(--shadow-soft); }
+  .text-balance { text-wrap: balance; }
+}
